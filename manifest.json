@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Russian Flag Restorer for Chess.com",
+  "version": "1.0.0",
+  "description": "Displays the Russian flag instead of the neutral grey flag on Chess.com.",
+  "permissions": ["storage"],
+  "host_permissions": ["*://*.chess.com/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Chess.com Russian Flag Restorer",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.chess.com/*"],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/ru-flag.svg"],
+      "matches": ["*://*.chess.com/*"]
+    }
+  ]
+}
