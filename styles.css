@@ -1,15 +1,10 @@
-/* Instant Russian flag override for Chess.com neutral/grey flags */
-html:not([data-ru-flag-disabled="true"]) .country-flags-component.country-116,
-html:not([data-ru-flag-disabled="true"]) .country-flags-component.country-ru,
-html:not([data-ru-flag-disabled="true"]) .country-flags-component.country-RU,
-html:not([data-ru-flag-disabled="true"]) .country-flags-component.country-sanctioned,
-html:not([data-ru-flag-disabled="true"]) .country-flags-component.country-xx,
-html:not([data-ru-flag-disabled="true"]) .country-flags-component.country-XX,
-html:not([data-ru-flag-disabled="true"]) .country-icon.country-116,
-html:not([data-ru-flag-disabled="true"]) .country-icon.country-ru,
-html:not([data-ru-flag-disabled="true"]) .country-icon.country-sanctioned,
-html:not([data-ru-flag-disabled="true"]) .country-icon.country-xx,
-html:not([data-ru-flag-disabled="true"]) .ru-flag-replaced {
+/* Instant Russian flag override when DOM explicitly identifies Russia */
+html:not([data-flag-restorer-disabled="true"]) .country-flags-component.country-116,
+html:not([data-flag-restorer-disabled="true"]) .country-flags-component.country-ru,
+html:not([data-flag-restorer-disabled="true"]) .country-flags-component.country-RU,
+html:not([data-flag-restorer-disabled="true"]) .country-icon.country-116,
+html:not([data-flag-restorer-disabled="true"]) .country-icon.country-ru,
+html:not([data-flag-restorer-disabled="true"]) [data-restored-country="RU"] {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6'%3E%3Crect width='9' height='2' y='0' fill='%23FFFFFF'/%3E%3Crect width='9' height='2' y='2' fill='%230039A6'/%3E%3Crect width='9' height='2' y='4' fill='%23D52B1E'/%3E%3Crect width='8.7' height='5.7' x='0.15' y='0.15' fill='none' stroke='rgba(0,0,0,0.18)' stroke-width='0.3'/%3E%3C/svg%3E") !important;
   background-position: center center !important;
   background-size: cover !important;
@@ -17,8 +12,20 @@ html:not([data-ru-flag-disabled="true"]) .ru-flag-replaced {
   border-radius: 2px;
 }
 
+/* Instant Belarusian flag override when DOM or API identifies Belarus */
+html:not([data-flag-restorer-disabled="true"]) .country-flags-component.country-by,
+html:not([data-flag-restorer-disabled="true"]) .country-flags-component.country-BY,
+html:not([data-flag-restorer-disabled="true"]) .country-icon.country-by,
+html:not([data-flag-restorer-disabled="true"]) [data-restored-country="BY"] {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 6'%3E%3Crect width='9' height='4' y='0' fill='%23D22730'/%3E%3Crect width='9' height='2' y='4' fill='%23009739'/%3E%3Crect width='1.15' height='6' x='0' y='0' fill='%23FFFFFF'/%3E%3Cpath d='M0.575 0.25 L0.95 0.75 L0.575 1.25 L0.2 0.75 Z M0.575 1.5 L0.95 2.0 L0.575 2.5 L0.2 2.0 Z M0.575 2.75 L0.95 3.25 L0.575 3.75 L0.2 3.25 Z M0.575 4.0 L0.95 4.5 L0.575 5.0 L0.2 4.5 Z M0.575 5.15 L0.85 5.55 L0.575 5.9 L0.3 5.55 Z' fill='%23D22730'/%3E%3Crect width='8.7' height='5.7' x='0.15' y='0.15' fill='none' stroke='rgba(0,0,0,0.18)' stroke-width='0.3'/%3E%3C/svg%3E") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  border-radius: 2px;
+}
+
 /* Hide any inner grey flag icon/svg when replaced */
-html:not([data-ru-flag-disabled="true"]) .ru-flag-replaced > svg,
-html:not([data-ru-flag-disabled="true"]) .ru-flag-replaced > img {
+html:not([data-flag-restorer-disabled="true"]) [data-restored-country] > svg,
+html:not([data-flag-restorer-disabled="true"]) [data-restored-country] > img {
   opacity: 0 !important;
 }

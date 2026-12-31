@@ -3,28 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chess.com Russian Flag Restorer</title>
+  <title>Flag Restorer for Chess.com</title>
   <link rel="stylesheet" href="popup.css" />
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <img src="assets/ru-flag.svg" alt="Russian Flag" class="flag-preview" />
+      <div class="flags-preview">
+        <img src="assets/ru-flag.svg" alt="Russia Flag" class="flag-preview" />
+        <img src="assets/by-flag.svg" alt="Belarus Flag" class="flag-preview" />
+      </div>
       <div class="title-group">
-        <h1>Russian Flag</h1>
-        <p class="subtitle">for Chess.com</p>
+        <h1>Flag Restorer</h1>
+        <p class="subtitle">RU / BY &amp; others on Chess.com</p>
       </div>
     </div>
 
     <div class="toggle-row">
-      <span class="label">Replace grey flag</span>
-      <label class="switch" aria-label="Toggle Russian flag replacement">
+      <span class="label">Restore grey flags</span>
+      <label class="switch" aria-label="Toggle flag restoration">
         <input type="checkbox" id="enabledToggle" checked />
         <span class="slider"></span>
       </label>
     </div>
 
     <p id="statusText" class="status active">Active on chess.com</p>
+
+    <div class="footer">
+      <span id="cacheStats" class="cache-text">Cached players: 0</span>
+      <button id="clearCacheBtn" class="clear-btn" type="button">Clear</button>
+    </div>
   </div>
 
   <script src="popup.js"></script>
